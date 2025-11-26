@@ -7,7 +7,7 @@ services:
       POSTGRES_PASSWORD: authpass123
       POSTGRES_DB: auth_system
     ports:
-      - "5432:5432"
+      - "5436:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./migrations:/docker-entrypoint-initdb.d
@@ -21,7 +21,7 @@ services:
     image: redis:7-alpine
     container_name: auth_redis
     ports:
-      - "6379:6379"
+      - "6380:6379"
     volumes:
       - redis_data:/data
     healthcheck:
@@ -34,7 +34,7 @@ services:
     image: prom/prometheus:latest
     container_name: auth_prometheus
     ports:
-      - "9090:9090"
+      - "9091:9090"
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml
       - prometheus_data:/prometheus
@@ -48,7 +48,7 @@ services:
       dockerfile: Dockerfile
     container_name: auth_app
     ports:
-      - "8080:8080"
+      - "8081:8080"
     environment:
       - DB_HOST=postgres
       - DB_PORT=5432

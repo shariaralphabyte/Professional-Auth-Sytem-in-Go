@@ -81,10 +81,10 @@ make docker-up
 ```
 
 This will start:
-- PostgreSQL on port 5432
-- Redis on port 6379
-- Application on port 8080
-- Prometheus on port 9090
+- PostgreSQL on port 5436
+- Redis on port 6380
+- Application on port 8081
+- Prometheus on port 9091
 
 ### 5. Run Migrations
 
@@ -106,7 +106,7 @@ make run
 
 ### Base URL
 ```
-http://localhost:8080/api/v1
+http://localhost:8081/api/v1
 ```
 
 ### Authentication Endpoints
@@ -320,7 +320,7 @@ Import the `postman_collection.json` file into Postman to test all endpoints.
 ## 📊 Monitoring
 
 ### Prometheus Metrics
-Access metrics at: `http://localhost:9090`
+Access metrics at: `http://localhost:9091`
 
 Available metrics:
 - Authentication success/failure rates
@@ -331,7 +331,7 @@ Available metrics:
 
 ### Health Check
 ```bash
-curl http://localhost:8080/health
+curl http://localhost:8081/health
 ```
 
 ## 🚢 Deployment
@@ -339,7 +339,7 @@ curl http://localhost:8080/health
 ### Docker Production Build
 ```bash
 docker build -t auth-system:latest .
-docker run -p 8080:8080 --env-file .env auth-system:latest
+docker run -p 8081:8080 --env-file .env auth-system:latest
 ```
 
 ### Environment Variables
